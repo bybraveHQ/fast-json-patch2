@@ -1,0 +1,60 @@
+{
+  "name": "@bybrave/fast-json-patch2",
+  "version": "4.0.0",
+  "description": "Maintained fork of fast-json-patch — RFC-6902 JSON Patch with observe/compare, now with a modern exports map, dual ESM+CJS, built-in types, a Date/toJSON compare fix and 0 dependencies",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test test/*.test.js",
+    "test-types": "tsc --noEmit --strict test/type-declarations.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bybraveHQ/fast-json-patch2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bybraveHQ/fast-json-patch2/issues"
+  },
+  "homepage": "https://github.com/bybraveHQ/fast-json-patch2#readme",
+  "keywords": [
+    "json",
+    "patch",
+    "json-patch",
+    "rfc6902",
+    "rfc-6902",
+    "json-pointer",
+    "diff",
+    "observe",
+    "compare",
+    "typescript",
+    "esm"
+  ],
+  "author": "bybrave (https://github.com/bybraveHQ)",
+  "contributors": [
+    "Joachim Wester (author of the original fast-json-patch)"
+  ],
+  "license": "MIT",
+  "funding": "https://ko-fi.com/bybrave",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}
